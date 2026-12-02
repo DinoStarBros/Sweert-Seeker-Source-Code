@@ -11,12 +11,13 @@ config_version=5
 [animation]
 
 warnings/check_invalid_track_paths=false
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
 config/name="HiddenMonument"
 run/main_scene="uid://cyox54lys0by8"
-config/features=PackedStringArray("4.4", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/image="uid://d2axltcep1m83"
 config/icon="res://icon.svg"
 
@@ -26,7 +27,7 @@ buses/default_bus_layout="res://screens/title_screen/default_bus_layout.tres"
 
 [autoload]
 
-SceneManager="*res://addons/scene_manager/SceneManager.tscn"
+SceneManager="*uid://j20v4cg7v8m1"
 g="*res://global.gd"
 SaveLoad="*res://saveSystem/SaveLoad.gd"
 GlobalSignals="*res://GlobalSignals.gd"
@@ -35,7 +36,8 @@ GlobalSignals="*res://GlobalSignals.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
-window/size/resizable=false
+window/size/mode=3
+window/stretch/mode="viewport"
 
 [editor_plugins]
 
