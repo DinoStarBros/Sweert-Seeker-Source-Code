@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=3 uid="uid://chfhw74nigg0t"]
+[gd_scene format=3 uid="uid://chfhw74nigg0t"]
 
 [ext_resource type="Script" uid="uid://dc7q4go3xow7l" path="res://entities/player/player.gd" id="1_symyc"]
 [ext_resource type="Texture2D" uid="uid://b0kkdj6apko5m" path="res://icon.svg" id="2_abrql"]
@@ -424,6 +424,24 @@ tracks/10/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 0]
+}
+
+[sub_resource type="Animation" id="Animation_r633c"]
+resource_name = "enemyHooked"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mousesprites:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [36, 37]
 }
 
 [sub_resource type="Animation" id="Animation_26q78"]
@@ -1206,24 +1224,6 @@ tracks/2/keys = {
 "values": [11, 12, 13, 14, 15]
 }
 
-[sub_resource type="Animation" id="Animation_r633c"]
-resource_name = "enemyHooked"
-length = 0.4
-loop_mode = 1
-step = 0.1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("mousesprites:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [36, 37]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fkugw"]
 _data = {
 &"RESET": SubResource("Animation_wvtmh"),
@@ -1455,6 +1455,21 @@ size = Vector2(46, 60)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wuv6x"]
 
+[sub_resource type="Animation" id="Animation_g3pa7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
 [sub_resource type="Animation" id="Animation_mmk7k"]
 resource_name = "loop"
 length = 0.4
@@ -1473,32 +1488,17 @@ tracks/0/keys = {
 "values": [0, 1]
 }
 
-[sub_resource type="Animation" id="Animation_g3pa7"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_g3pa7"]
 _data = {
 &"RESET": SubResource("Animation_g3pa7"),
 &"loop": SubResource("Animation_mmk7k")
 }
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1288751645]
 script = ExtResource("1_symyc")
 metadata/_edit_vertical_guides_ = [-240.0]
 
-[node name="Healthcircle-sheet" type="Sprite2D" parent="."]
+[node name="Healthcircle-sheet" type="Sprite2D" parent="." unique_id=752708442]
 unique_name_in_owner = true
 z_index = 1
 position = Vector2(0, -60)
@@ -1507,7 +1507,7 @@ texture = ExtResource("2_qwspa")
 hframes = 6
 frame = 4
 
-[node name="mousesprites" type="Sprite2D" parent="."]
+[node name="mousesprites" type="Sprite2D" parent="." unique_id=88825853]
 unique_name_in_owner = true
 z_index = 1
 position = Vector2(-3, -8)
@@ -1515,180 +1515,174 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_geky7")
 hframes = 38
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=93762932]
 visible = false
 z_index = 3
 scale = Vector2(0.3, 0.4)
 texture = ExtResource("2_abrql")
 
-[node name="plrcol" type="CollisionShape2D" parent="."]
+[node name="plrcol" type="CollisionShape2D" parent="." unique_id=1405480339]
 unique_name_in_owner = true
 position = Vector2(-0.5, -3)
 shape = SubResource("RectangleShape2D_geky7")
 
-[node name="roomDetectArea" type="Area2D" parent="."]
+[node name="roomDetectArea" type="Area2D" parent="." unique_id=1849355032]
 collision_layer = 2560
 collision_mask = 2560
 
-[node name="rdacol" type="CollisionShape2D" parent="roomDetectArea"]
+[node name="rdacol" type="CollisionShape2D" parent="roomDetectArea" unique_id=1319720334]
 shape = SubResource("CircleShape2D_qpopc")
 
-[node name="encounterArea" type="Area2D" parent="."]
+[node name="encounterArea" type="Area2D" parent="." unique_id=848106401]
 collision_layer = 4096
 collision_mask = 4096
 
-[node name="eacol" type="CollisionShape2D" parent="encounterArea"]
+[node name="eacol" type="CollisionShape2D" parent="encounterArea" unique_id=895103762]
 shape = SubResource("CircleShape2D_qpopc")
 
-[node name="Camera" parent="." instance=ExtResource("3_sglur")]
+[node name="Camera" parent="." unique_id=1707325759 instance=ExtResource("3_sglur")]
 zoom = Vector2(0.6, 0.6)
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 20.0
 lock_camera = true
 
-[node name="anims" type="Node2D" parent="."]
+[node name="anims" type="Node2D" parent="." unique_id=1764951306]
 
-[node name="slashanim" type="AnimationPlayer" parent="anims"]
+[node name="slashanim" type="AnimationPlayer" parent="anims" unique_id=1451024236]
 unique_name_in_owner = true
 root_node = NodePath("../..")
-libraries = {
-&"": SubResource("AnimationLibrary_fkugw")
-}
+libraries/ = SubResource("AnimationLibrary_fkugw")
 
-[node name="anim" type="AnimationPlayer" parent="anims"]
+[node name="anim" type="AnimationPlayer" parent="anims" unique_id=1140863554]
 unique_name_in_owner = true
 root_node = NodePath("../..")
-libraries = {
-&"": SubResource("AnimationLibrary_fkugw")
-}
+libraries/ = SubResource("AnimationLibrary_fkugw")
 
-[node name="ouchnim" type="AnimationPlayer" parent="anims"]
+[node name="ouchnim" type="AnimationPlayer" parent="anims" unique_id=633901836]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_ghoj8")
-}
+libraries/ = SubResource("AnimationLibrary_ghoj8")
 speed_scale = 0.75
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=14302237]
 
-[node name="slash" type="AudioStreamPlayer" parent="sfx"]
+[node name="slash" type="AudioStreamPlayer" parent="sfx" unique_id=1777942825]
 stream = ExtResource("10_wvtmh")
 bus = &"sfx"
 
-[node name="boost" type="AudioStreamPlayer" parent="sfx"]
+[node name="boost" type="AudioStreamPlayer" parent="sfx" unique_id=1554570928]
 stream = ExtResource("15_eyb6c")
 volume_db = -20.0
 pitch_scale = 2.0
 bus = &"sfx"
 
-[node name="walk" type="AudioStreamPlayer" parent="sfx"]
+[node name="walk" type="AudioStreamPlayer" parent="sfx" unique_id=32341688]
 stream = ExtResource("16_221hk")
 volume_db = -10.0
 pitch_scale = 0.7
 bus = &"sfx"
 
-[node name="wallClimb" type="AudioStreamPlayer" parent="sfx"]
+[node name="wallClimb" type="AudioStreamPlayer" parent="sfx" unique_id=128522326]
 stream = ExtResource("16_221hk")
 volume_db = -15.0
 pitch_scale = 2.0
 bus = &"sfx"
 
-[node name="jump" type="AudioStreamPlayer" parent="sfx"]
+[node name="jump" type="AudioStreamPlayer" parent="sfx" unique_id=72830974]
 stream = ExtResource("16_221hk")
 volume_db = -10.0
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="jump2" type="AudioStreamPlayer" parent="sfx"]
+[node name="jump2" type="AudioStreamPlayer" parent="sfx" unique_id=402914948]
 stream = ExtResource("15_ghoj8")
 volume_db = -10.0
 bus = &"sfx"
 
-[node name="hook1" type="AudioStreamPlayer" parent="sfx"]
+[node name="hook1" type="AudioStreamPlayer" parent="sfx" unique_id=1519575032]
 stream = ExtResource("15_we0b7")
 volume_db = -10.0
 pitch_scale = 2.0
 bus = &"sfx"
 
-[node name="hook2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hook2" type="AudioStreamPlayer" parent="sfx" unique_id=98758426]
 stream = ExtResource("21_vewsg")
 volume_db = -5.0
 bus = &"sfx"
 
-[node name="hurt" type="AudioStreamPlayer" parent="sfx"]
+[node name="hurt" type="AudioStreamPlayer" parent="sfx" unique_id=1229278642]
 stream = ExtResource("19_ghoj8")
 volume_db = -5.0
 bus = &"sfx"
 
-[node name="hurt2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hurt2" type="AudioStreamPlayer" parent="sfx" unique_id=346733538]
 stream = ExtResource("15_ghoj8")
 bus = &"sfx"
 
-[node name="slashParry" type="AudioStreamPlayer" parent="sfx"]
+[node name="slashParry" type="AudioStreamPlayer" parent="sfx" unique_id=59716999]
 stream = ExtResource("22_wuv6x")
 bus = &"sfx"
 
-[node name="portalSlurp" type="AudioStreamPlayer" parent="sfx"]
+[node name="portalSlurp" type="AudioStreamPlayer" parent="sfx" unique_id=878689670]
 stream = ExtResource("12_2soq1")
 volume_db = -10.0
 pitch_scale = 0.5
 bus = &"sfx"
 
-[node name="portalSlurp2" type="AudioStreamPlayer" parent="sfx"]
+[node name="portalSlurp2" type="AudioStreamPlayer" parent="sfx" unique_id=392642103]
 stream = ExtResource("15_eyb6c")
 volume_db = -5.0
 pitch_scale = 0.2
 bus = &"sfx"
 
-[node name="wallcling" type="AudioStreamPlayer" parent="sfx"]
+[node name="wallcling" type="AudioStreamPlayer" parent="sfx" unique_id=1832962001]
 stream = ExtResource("13_np63p")
 volume_db = -5.0
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="stateMachine" type="Node" parent="."]
+[node name="stateMachine" type="Node" parent="." unique_id=2123538761]
 unique_name_in_owner = true
 script = ExtResource("4_bls4j")
 initial_state = "portalEnter"
 
-[node name="walk" type="Node" parent="stateMachine"]
+[node name="walk" type="Node" parent="stateMachine" unique_id=701591412]
 script = ExtResource("6_wvtmh")
 
-[node name="jump" type="Node" parent="stateMachine"]
+[node name="jump" type="Node" parent="stateMachine" unique_id=611053795]
 script = ExtResource("7_7thud")
 
-[node name="fall" type="Node" parent="stateMachine"]
+[node name="fall" type="Node" parent="stateMachine" unique_id=859154841]
 script = ExtResource("8_a1qjk")
 
-[node name="slash" type="Node" parent="stateMachine"]
+[node name="slash" type="Node" parent="stateMachine" unique_id=1628851468]
 script = ExtResource("9_j3ovn")
 
-[node name="wallCling" type="Node" parent="stateMachine"]
+[node name="wallCling" type="Node" parent="stateMachine" unique_id=993332953]
 script = ExtResource("9_7thud")
 
-[node name="wallJump" type="Node" parent="stateMachine"]
+[node name="wallJump" type="Node" parent="stateMachine" unique_id=1512521130]
 script = ExtResource("10_a1qjk")
 
-[node name="hook" type="Node" parent="stateMachine"]
+[node name="hook" type="Node" parent="stateMachine" unique_id=1467831097]
 script = ExtResource("11_j3ovn")
 
-[node name="hookJump" type="Node" parent="stateMachine"]
+[node name="hookJump" type="Node" parent="stateMachine" unique_id=546128790]
 script = ExtResource("12_gx6sm")
 
-[node name="enemyHooked" type="Node" parent="stateMachine"]
+[node name="enemyHooked" type="Node" parent="stateMachine" unique_id=1298902887]
 script = ExtResource("13_3wlsy")
 
-[node name="dead" type="Node" parent="stateMachine"]
+[node name="dead" type="Node" parent="stateMachine" unique_id=189703057]
 script = ExtResource("14_50fht")
 
-[node name="portalSlurp" type="Node" parent="stateMachine"]
+[node name="portalSlurp" type="Node" parent="stateMachine" unique_id=2106457366]
 script = ExtResource("15_vewsg")
 
-[node name="portalEnter" type="Node" parent="stateMachine"]
+[node name="portalEnter" type="Node" parent="stateMachine" unique_id=1108968883]
 script = ExtResource("25_8q4fm")
 
-[node name="state_txt" type="Label" parent="."]
+[node name="state_txt" type="Label" parent="." unique_id=2114479314]
 unique_name_in_owner = true
 visible = false
 z_index = 5
@@ -1698,40 +1692,40 @@ offset_right = 23.0
 offset_bottom = -23.0
 text = "walk"
 
-[node name="trail" type="CPUParticles2D" parent="."]
+[node name="trail" type="CPUParticles2D" parent="." unique_id=759389134]
 amount = 200
 gravity = Vector2(0, 0)
 scale_amount_min = 3.0
 scale_amount_max = 3.0
 
-[node name="left_hn" type="RayCast2D" parent="."]
+[node name="left_hn" type="RayCast2D" parent="." unique_id=1437781419]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-19, -28)
 target_position = Vector2(0, -15)
 
-[node name="left_hn2" type="RayCast2D" parent="."]
+[node name="left_hn2" type="RayCast2D" parent="." unique_id=679919980]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-8, -28)
 target_position = Vector2(0, -15)
 
-[node name="right_hn" type="RayCast2D" parent="."]
+[node name="right_hn" type="RayCast2D" parent="." unique_id=1115103366]
 unique_name_in_owner = true
 visible = false
 position = Vector2(8, -28)
 target_position = Vector2(0, -15)
 
-[node name="right_hn2" type="RayCast2D" parent="."]
+[node name="right_hn2" type="RayCast2D" parent="." unique_id=306928939]
 unique_name_in_owner = true
 visible = false
 position = Vector2(19, -28)
 target_position = Vector2(0, -15)
 
-[node name="hitfx" type="Node2D" parent="."]
+[node name="hitfx" type="Node2D" parent="." unique_id=1524453867]
 unique_name_in_owner = true
 
-[node name="Hitspark" type="Sprite2D" parent="hitfx"]
+[node name="Hitspark" type="Sprite2D" parent="hitfx" unique_id=269114366]
 visible = false
 position = Vector2(120, 0)
 scale = Vector2(1.5, 1.05)
@@ -1740,7 +1734,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx" unique_id=12897650]
 emitting = false
 amount = 20
 lifetime = 0.4
@@ -1755,12 +1749,12 @@ scale_amount_min = 5.0
 scale_amount_max = 10.0
 scale_amount_curve = SubResource("Curve_wq0jh")
 
-[node name="slash_pivot" type="Area2D" parent="."]
+[node name="slash_pivot" type="Area2D" parent="." unique_id=1678363766]
 unique_name_in_owner = true
 collision_layer = 4
 collision_mask = 4
 
-[node name="Trail2" type="Sprite2D" parent="slash_pivot"]
+[node name="Trail2" type="Sprite2D" parent="slash_pivot" unique_id=1147700233]
 unique_name_in_owner = true
 visible = false
 z_index = 2
@@ -1771,85 +1765,83 @@ hframes = 2
 vframes = 2
 frame = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="slash_pivot"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="slash_pivot" unique_id=638048538]
 unique_name_in_owner = true
 position = Vector2(47, 0)
 rotation = 1.5708
 shape = SubResource("CircleShape2D_geky7")
 disabled = true
 
-[node name="wall_clings" type="Node2D" parent="."]
+[node name="wall_clings" type="Node2D" parent="." unique_id=1749135383]
 
-[node name="left_wc" type="Area2D" parent="wall_clings"]
+[node name="left_wc" type="Area2D" parent="wall_clings" unique_id=1458110174]
 unique_name_in_owner = true
 position = Vector2(-27, 0)
 collision_layer = 128
 collision_mask = 128
 
-[node name="lwc" type="CollisionShape2D" parent="wall_clings/left_wc"]
+[node name="lwc" type="CollisionShape2D" parent="wall_clings/left_wc" unique_id=1143499005]
 shape = SubResource("RectangleShape2D_7thud")
 
-[node name="right_wc" type="Area2D" parent="wall_clings"]
+[node name="right_wc" type="Area2D" parent="wall_clings" unique_id=865742400]
 unique_name_in_owner = true
 position = Vector2(27, 0)
 collision_layer = 128
 collision_mask = 128
 
-[node name="rwc" type="CollisionShape2D" parent="wall_clings/right_wc"]
+[node name="rwc" type="CollisionShape2D" parent="wall_clings/right_wc" unique_id=663733775]
 shape = SubResource("RectangleShape2D_a1qjk")
 
-[node name="grapple_controller" type="Node2D" parent="."]
+[node name="grapple_controller" type="Node2D" parent="." unique_id=740343459]
 unique_name_in_owner = true
 script = ExtResource("14_afbqv")
 stiffness = 50.0
 
-[node name="is_behind_wall_ene" type="RayCast2D" parent="grapple_controller"]
+[node name="is_behind_wall_ene" type="RayCast2D" parent="grapple_controller" unique_id=1110395493]
 unique_name_in_owner = true
 visible = false
 target_position = Vector2(500, 0)
 collision_mask = 20
 
-[node name="Line2D" type="Line2D" parent="grapple_controller"]
+[node name="Line2D" type="Line2D" parent="grapple_controller" unique_id=1921669452]
 unique_name_in_owner = true
 points = PackedVector2Array(0, 0, 0, 0)
 
-[node name="ray_pivot" type="Node2D" parent="grapple_controller"]
+[node name="ray_pivot" type="Node2D" parent="grapple_controller" unique_id=1596861913]
 unique_name_in_owner = true
 
-[node name="RayCast2D" type="RayCast2D" parent="grapple_controller/ray_pivot"]
+[node name="RayCast2D" type="RayCast2D" parent="grapple_controller/ray_pivot" unique_id=370575983]
 unique_name_in_owner = true
 position = Vector2(50, 0)
 target_position = Vector2(700, 0)
 collision_mask = 20
 
-[node name="auto_aim_area" type="Area2D" parent="grapple_controller"]
+[node name="auto_aim_area" type="Area2D" parent="grapple_controller" unique_id=1260322589]
 unique_name_in_owner = true
 collision_layer = 64
 collision_mask = 64
 
-[node name="aaacol" type="CollisionShape2D" parent="grapple_controller/auto_aim_area"]
+[node name="aaacol" type="CollisionShape2D" parent="grapple_controller/auto_aim_area" unique_id=1294461087]
 unique_name_in_owner = true
 position = Vector2(385.25, 0)
 shape = SubResource("RectangleShape2D_50fht")
 debug_color = Color(0.721569, 0.478431, 0.145098, 0.215686)
 
-[node name="GUI" type="CanvasLayer" parent="."]
+[node name="GUI" type="CanvasLayer" parent="." unique_id=123819745]
 process_mode = 3
 script = ExtResource("16_yqrof")
 
-[node name="black_screen" type="Polygon2D" parent="GUI"]
+[node name="black_screen" type="Polygon2D" parent="GUI" unique_id=1657834018]
 visible = false
 position = Vector2(37, -1500)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(-200, -200, -200, 870, 1500, 870, 1500, -200)
 
-[node name="screen_anims" type="AnimationPlayer" parent="GUI"]
+[node name="screen_anims" type="AnimationPlayer" parent="GUI" unique_id=1110889786]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_wq0jh")
-}
+libraries/ = SubResource("AnimationLibrary_wq0jh")
 
-[node name="pause" type="Button" parent="GUI"]
+[node name="pause" type="Button" parent="GUI" unique_id=443997190]
 unique_name_in_owner = true
 offset_left = 1264.0
 offset_top = 16.0
@@ -1859,54 +1851,54 @@ rotation = 1.5708
 focus_mode = 0
 text = "="
 
-[node name="fragments" type="Node2D" parent="GUI"]
+[node name="fragments" type="Node2D" parent="GUI" unique_id=994150856]
 unique_name_in_owner = true
 position = Vector2(1192, 120)
 
-[node name="outlines" type="Node2D" parent="GUI/fragments"]
+[node name="outlines" type="Node2D" parent="GUI/fragments" unique_id=1078515885]
 modulate = Color(0, 0, 0, 1)
 
-[node name="fgo1" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo1" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=1881474654]
 position = Vector2(-1, 0)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo2" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo2" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=228379015]
 position = Vector2(-1, -1)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo3" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo3" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=2029408892]
 position = Vector2(0, -1)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo4" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo4" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=249345130]
 position = Vector2(1, -1)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo5" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo5" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=308664115]
 position = Vector2(1, 0)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo6" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo6" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=1024392333]
 position = Vector2(1, 1)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo7" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo7" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=953142000]
 position = Vector2(0, 1)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="fgo8" type="Sprite2D" parent="GUI/fragments/outlines"]
+[node name="fgo8" type="Sprite2D" parent="GUI/fragments/outlines" unique_id=917616380]
 position = Vector2(-1, 1)
 texture = ExtResource("28_gt4e4")
 hframes = 6
 
-[node name="0" type="Sprite2D" parent="GUI/fragments"]
+[node name="0" type="Sprite2D" parent="GUI/fragments" unique_id=2015250595]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-16, -16)
@@ -1914,7 +1906,7 @@ texture = ExtResource("34_r633c")
 hframes = 2
 vframes = 2
 
-[node name="1" type="Sprite2D" parent="GUI/fragments"]
+[node name="1" type="Sprite2D" parent="GUI/fragments" unique_id=455050898]
 unique_name_in_owner = true
 visible = false
 position = Vector2(16, -16)
@@ -1923,7 +1915,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="2" type="Sprite2D" parent="GUI/fragments"]
+[node name="2" type="Sprite2D" parent="GUI/fragments" unique_id=1474014669]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-16, 16)
@@ -1932,7 +1924,7 @@ hframes = 2
 vframes = 2
 frame = 2
 
-[node name="3" type="Sprite2D" parent="GUI/fragments"]
+[node name="3" type="Sprite2D" parent="GUI/fragments" unique_id=28384948]
 unique_name_in_owner = true
 visible = false
 position = Vector2(16, 16)
@@ -1941,18 +1933,18 @@ hframes = 2
 vframes = 2
 frame = 3
 
-[node name="pause_stuff" type="Node2D" parent="GUI"]
+[node name="pause_stuff" type="Node2D" parent="GUI" unique_id=1250569484]
 unique_name_in_owner = true
 visible = false
 
-[node name="settingsMenu" parent="GUI/pause_stuff" instance=ExtResource("27_wq0jh")]
+[node name="settingsMenu" parent="GUI/pause_stuff" unique_id=965498757 instance=ExtResource("27_wq0jh")]
 unique_name_in_owner = true
 offset_left = 90.0
 offset_top = 50.0
 offset_right = 90.0
 offset_bottom = 50.0
 
-[node name="Paused" type="Label" parent="GUI/pause_stuff"]
+[node name="Paused" type="Label" parent="GUI/pause_stuff" unique_id=1445035902]
 offset_left = 1048.0
 offset_top = 56.0
 offset_right = 1117.0
@@ -1960,7 +1952,7 @@ offset_bottom = 79.0
 scale = Vector2(2, 2)
 text = "Paused : "
 
-[node name="Quit" type="Button" parent="GUI/pause_stuff"]
+[node name="Quit" type="Button" parent="GUI/pause_stuff" unique_id=313337687]
 offset_left = 232.0
 offset_top = 602.0
 offset_right = 318.0
@@ -1968,107 +1960,107 @@ offset_bottom = 656.0
 focus_mode = 0
 text = "Quit Level"
 
-[node name="sure" type="VBoxContainer" parent="GUI/pause_stuff"]
+[node name="sure" type="VBoxContainer" parent="GUI/pause_stuff" unique_id=966605426]
 unique_name_in_owner = true
 offset_left = 328.0
 offset_top = 560.0
 offset_right = 435.0
 offset_bottom = 653.0
 
-[node name="Label" type="Label" parent="GUI/pause_stuff/sure"]
+[node name="Label" type="Label" parent="GUI/pause_stuff/sure" unique_id=1879894]
 layout_mode = 2
 text = "Are You Sure?"
 
-[node name="yes" type="Button" parent="GUI/pause_stuff/sure"]
+[node name="yes" type="Button" parent="GUI/pause_stuff/sure" unique_id=1271510670]
 layout_mode = 2
 focus_mode = 0
 text = "Yes"
 
-[node name="no" type="Button" parent="GUI/pause_stuff/sure"]
+[node name="no" type="Button" parent="GUI/pause_stuff/sure" unique_id=2002120078]
 layout_mode = 2
 focus_mode = 0
 text = "No"
 
-[node name="fragments_collected" type="Label" parent="GUI"]
+[node name="fragments_collected" type="Label" parent="GUI" unique_id=310684747]
 offset_left = 1112.0
 offset_top = 61.0
 offset_right = 1275.0
 offset_bottom = 84.0
 text = "Fragments Collected:"
 
-[node name="timer" parent="GUI" instance=ExtResource("29_24ehl")]
+[node name="timer" parent="GUI" unique_id=975247117 instance=ExtResource("29_24ehl")]
 offset_left = 544.0
 offset_top = -46.0
 offset_right = 544.0
 offset_bottom = -46.0
 scale = Vector2(4, 4)
 
-[node name="blue" type="Line2D" parent="."]
+[node name="blue" type="Line2D" parent="." unique_id=222913024]
 unique_name_in_owner = true
 points = PackedVector2Array(0, 0, 300, 0)
 width = 1.0
 default_color = Color(1, 1, 19.89, 0.518)
 
-[node name="HeartJavelin" type="Sprite2D" parent="blue"]
+[node name="HeartJavelin" type="Sprite2D" parent="blue" unique_id=551904436]
 unique_name_in_owner = true
 modulate = Color(100, 100, 100, 1)
 position = Vector2(64, 0)
 texture = ExtResource("18_b2kln")
 
-[node name="hookHitRadius" type="Area2D" parent="."]
+[node name="hookHitRadius" type="Area2D" parent="." unique_id=912503199]
 unique_name_in_owner = true
 visible = false
 collision_layer = 4
 collision_mask = 4
 
-[node name="hhrcol" type="CollisionShape2D" parent="hookHitRadius"]
+[node name="hhrcol" type="CollisionShape2D" parent="hookHitRadius" unique_id=1214150945]
 shape = SubResource("RectangleShape2D_b2kln")
 
-[node name="hurtbox" type="Area2D" parent="."]
+[node name="hurtbox" type="Area2D" parent="." unique_id=1912512785]
 collision_layer = 8
 collision_mask = 8
 
-[node name="hurcol" type="CollisionShape2D" parent="hurtbox"]
+[node name="hurcol" type="CollisionShape2D" parent="hurtbox" unique_id=2112819836]
 unique_name_in_owner = true
 z_index = 3
 shape = SubResource("CircleShape2D_wuv6x")
 debug_color = Color(1, 0.0142187, 0.00241732, 0.42)
 
-[node name="music" type="Node" parent="."]
+[node name="music" type="Node" parent="." unique_id=575992465]
 unique_name_in_owner = true
 process_mode = 3
 
-[node name="escape" type="AudioStreamPlayer" parent="music"]
+[node name="escape" type="AudioStreamPlayer" parent="music" unique_id=1201014579]
 unique_name_in_owner = true
 stream = ExtResource("35_wy7bt")
 volume_db = -5.0
 bus = &"music"
 
-[node name="tutorial" type="AudioStreamPlayer" parent="music"]
+[node name="tutorial" type="AudioStreamPlayer" parent="music" unique_id=1872933777]
 unique_name_in_owner = true
 stream = ExtResource("36_wy7bt")
 volume_db = -5.0
 bus = &"music"
 
-[node name="lvl1" type="AudioStreamPlayer" parent="music"]
+[node name="lvl1" type="AudioStreamPlayer" parent="music" unique_id=1625305933]
 unique_name_in_owner = true
 stream = ExtResource("37_geky7")
 volume_db = -5.0
 bus = &"music"
 
-[node name="lvl3" type="AudioStreamPlayer" parent="music"]
+[node name="lvl3" type="AudioStreamPlayer" parent="music" unique_id=1868147636]
 unique_name_in_owner = true
 stream = ExtResource("38_qwspa")
 volume_db = -5.0
 bus = &"music"
 
-[node name="lvl2" type="AudioStreamPlayer" parent="music"]
+[node name="lvl2" type="AudioStreamPlayer" parent="music" unique_id=1395607753]
 unique_name_in_owner = true
 stream = ExtResource("39_r633c")
 volume_db = -5.0
 bus = &"music"
 
-[node name="MouseTutor-sheet" type="Sprite2D" parent="."]
+[node name="MouseTutor-sheet" type="Sprite2D" parent="." unique_id=1189618025]
 unique_name_in_owner = true
 visible = false
 position = Vector2(41, -63)
@@ -2077,11 +2069,9 @@ texture = ExtResource("44_g3pa7")
 hframes = 3
 frame = 1
 
-[node name="mtsloop" type="AnimationPlayer" parent="MouseTutor-sheet"]
-libraries = {
-&"": SubResource("AnimationLibrary_g3pa7")
-}
-autoplay = "loop"
+[node name="mtsloop" type="AnimationPlayer" parent="MouseTutor-sheet" unique_id=1697650235]
+libraries/ = SubResource("AnimationLibrary_g3pa7")
+autoplay = &"loop"
 
 [connection signal="area_entered" from="roomDetectArea" to="Camera" method="_on_room_detect_area_area_entered"]
 [connection signal="area_entered" from="encounterArea" to="Camera" method="_on_encounter_area_area_entered"]
