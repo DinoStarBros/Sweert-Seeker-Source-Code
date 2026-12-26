@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://c2j6ttcd4ir0"]
+[gd_scene format=3 uid="uid://c2j6ttcd4ir0"]
 
 [ext_resource type="Script" uid="uid://cjk84iol2u86a" path="res://projectiles/boulder/boulder.gd" id="1_nb2vu"]
 [ext_resource type="Texture2D" uid="uid://c53xsnm74v5pd" path="res://Art/Stuff2/moon.png" id="2_34ck3"]
@@ -49,34 +49,32 @@ _data = {
 &"yeet": SubResource("Animation_nb2vu")
 }
 
-[node name="boulder" type="Area2D"]
+[node name="boulder" type="Area2D" unique_id=1944988672]
 collision_layer = 12
 collision_mask = 12
 script = ExtResource("1_nb2vu")
 
-[node name="hitbox" type="CollisionShape2D" parent="."]
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=1904185830]
 unique_name_in_owner = true
 shape = SubResource("CircleShape2D_nb2vu")
 
-[node name="anim" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_1vkbx")
-}
-autoplay = "yeet"
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1957865984]
+libraries/ = SubResource("AnimationLibrary_1vkbx")
+autoplay = &"yeet"
 
-[node name="Moon" type="Sprite2D" parent="."]
+[node name="Moon" type="Sprite2D" parent="." unique_id=1924378969]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_34ck3")
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=2018316995]
 
-[node name="reflect" type="AudioStreamPlayer" parent="sfx"]
+[node name="reflect" type="AudioStreamPlayer" parent="sfx" unique_id=1949866208]
 unique_name_in_owner = true
 stream = ExtResource("3_1vkbx")
 volume_db = -5.0
 bus = &"sfx"
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1344193192]
 wait_time = 4.0
 autostart = true
 

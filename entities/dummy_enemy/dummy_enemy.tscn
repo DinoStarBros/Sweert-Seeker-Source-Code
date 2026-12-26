@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://4ym5stmc8x8p"]
+[gd_scene format=3 uid="uid://4ym5stmc8x8p"]
 
 [ext_resource type="Script" uid="uid://bsmakivwtvysk" path="res://entities/dummy_enemy/dummy_enemy.gd" id="1_aypw5"]
 [ext_resource type="Texture2D" uid="uid://b0kkdj6apko5m" path="res://icon.svg" id="2_ebbcm"]
@@ -173,40 +173,38 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994737, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="dummy_enemy" type="CharacterBody2D"]
+[node name="dummy_enemy" type="CharacterBody2D" unique_id=1915760792]
 collision_layer = 6
 collision_mask = 6
 script = ExtResource("1_aypw5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465475335]
 shape = SubResource("RectangleShape2D_ebbcm")
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=152559935]
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_ebbcm")
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=822800500]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_7eah5")
-}
+libraries/ = SubResource("AnimationLibrary_7eah5")
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=5532207]
 
-[node name="hit1" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit1" type="AudioStreamPlayer" parent="sfx" unique_id=1959131166]
 stream = ExtResource("3_7eah5")
 pitch_scale = 1.2
 bus = &"sfx"
 
-[node name="hit2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit2" type="AudioStreamPlayer" parent="sfx" unique_id=1062979666]
 stream = ExtResource("4_ptyn0")
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="hitfx" type="Node2D" parent="."]
+[node name="hitfx" type="Node2D" parent="." unique_id=334398337]
 unique_name_in_owner = true
 
-[node name="Hitspark" type="Sprite2D" parent="hitfx"]
+[node name="Hitspark" type="Sprite2D" parent="hitfx" unique_id=1688345037]
 visible = false
 position = Vector2(120, 0)
 scale = Vector2(1.5, 1.05)
@@ -215,7 +213,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx" unique_id=1200657331]
 emitting = false
 amount = 20
 lifetime = 0.4

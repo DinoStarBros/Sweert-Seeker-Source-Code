@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bb3en87p1v1in"]
+[gd_scene format=3 uid="uid://bb3en87p1v1in"]
 
 [ext_resource type="Texture2D" uid="uid://dy0qxvk0ws18v" path="res://Art/treasureHunter/mouse tutor-Sheet.png" id="1_s3167"]
 
@@ -41,16 +41,14 @@ _data = {
 &"loop": SubResource("Animation_s3167")
 }
 
-[node name="lmb" type="Node2D"]
+[node name="lmb" type="Node2D" unique_id=842843953]
 
-[node name="MouseTutor-sheet" type="Sprite2D" parent="."]
+[node name="MouseTutor-sheet" type="Sprite2D" parent="." unique_id=1243899364]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_s3167")
 hframes = 3
 frame = 2
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_jf28e")
-}
-autoplay = "loop"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1984169780]
+libraries/ = SubResource("AnimationLibrary_jf28e")
+autoplay = &"loop"

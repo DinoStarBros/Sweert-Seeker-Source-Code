@@ -1,28 +1,28 @@
-[gd_scene load_steps=2 format=3 uid="uid://bj5jbn7aere7t"]
+[gd_scene format=3 uid="uid://bj5jbn7aere7t"]
 
 [ext_resource type="Script" uid="uid://bkxli8ikwj2xb" path="res://timer/timer.gd" id="1_qmwag"]
 
-[node name="timer" type="Control"]
+[node name="timer" type="Control" unique_id=1310595793]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_qmwag")
 
-[node name="stuff" type="HBoxContainer" parent="."]
+[node name="stuff" type="HBoxContainer" parent="." unique_id=880835856]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Min" type="Label" parent="stuff"]
+[node name="Min" type="Label" parent="stuff" unique_id=672576801]
 unique_name_in_owner = true
 layout_mode = 2
 text = "00:"
 
-[node name="Sec" type="Label" parent="stuff"]
+[node name="Sec" type="Label" parent="stuff" unique_id=1814107956]
 unique_name_in_owner = true
 layout_mode = 2
 text = "00."
 
-[node name="MSec" type="Label" parent="stuff"]
+[node name="MSec" type="Label" parent="stuff" unique_id=1409435851]
 unique_name_in_owner = true
 layout_mode = 2
 text = "00"

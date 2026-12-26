@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://pqr3bxwv54rn"]
+[gd_scene format=3 uid="uid://pqr3bxwv54rn"]
 
 [ext_resource type="Script" uid="uid://bbjlmyavccsyj" path="res://entities/orb/orb.gd" id="1_4ogyp"]
 [ext_resource type="Script" uid="uid://dcqs5prptxjhg" path="res://StateMachines/orb_states/orbStateMachine.gd" id="2_h8qx5"]
@@ -237,30 +237,30 @@ _data = {
 &"loop": SubResource("Animation_qampi")
 }
 
-[node name="orb" type="CharacterBody2D"]
+[node name="orb" type="CharacterBody2D" unique_id=1083460284]
 collision_layer = 70
 collision_mask = 70
 script = ExtResource("1_4ogyp")
 
-[node name="orbcol" type="CollisionShape2D" parent="."]
+[node name="orbcol" type="CollisionShape2D" parent="." unique_id=1595838964]
 shape = SubResource("CircleShape2D_4ogyp")
 
-[node name="orbStateMachine" type="Node" parent="." node_paths=PackedStringArray("state_text")]
+[node name="orbStateMachine" type="Node" parent="." unique_id=1962378129 node_paths=PackedStringArray("state_text")]
 unique_name_in_owner = true
 script = ExtResource("2_h8qx5")
 initial_state = "shooting"
 state_text = NodePath("../Label")
 
-[node name="shooting" type="Node" parent="orbStateMachine"]
+[node name="shooting" type="Node" parent="orbStateMachine" unique_id=783549982]
 script = ExtResource("3_ulscp")
 
-[node name="dead" type="Node" parent="orbStateMachine"]
+[node name="dead" type="Node" parent="orbStateMachine" unique_id=1885074118]
 script = ExtResource("4_3337n")
 
-[node name="hooked" type="Node" parent="orbStateMachine"]
+[node name="hooked" type="Node" parent="orbStateMachine" unique_id=576534908]
 script = ExtResource("5_yqh0o")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=693909579]
 visible = false
 offset_left = -21.0
 offset_top = -47.0
@@ -268,30 +268,30 @@ offset_right = 22.0
 offset_bottom = -24.0
 text = "bruzz"
 
-[node name="NpCs-child" type="Sprite2D" parent="."]
+[node name="NpCs-child" type="Sprite2D" parent="." unique_id=672673400]
 visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("4_b6827")
 hframes = 4
 vframes = 3
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=1285871785]
 unique_name_in_owner = true
 
-[node name="hit1" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit1" type="AudioStreamPlayer" parent="sfx" unique_id=2048206017]
 stream = ExtResource("5_qampi")
 pitch_scale = 1.2
 bus = &"sfx"
 
-[node name="hit2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit2" type="AudioStreamPlayer" parent="sfx" unique_id=1797716486]
 stream = ExtResource("6_cutij")
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="hitfx" type="Node2D" parent="."]
+[node name="hitfx" type="Node2D" parent="." unique_id=2053016209]
 unique_name_in_owner = true
 
-[node name="Hitspark" type="Sprite2D" parent="hitfx"]
+[node name="Hitspark" type="Sprite2D" parent="hitfx" unique_id=2098569503]
 visible = false
 position = Vector2(35, 0)
 scale = Vector2(0.5, 0.35)
@@ -300,7 +300,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx" unique_id=1208891336]
 emitting = false
 amount = 15
 lifetime = 0.4
@@ -315,14 +315,12 @@ scale_amount_min = 3.0
 scale_amount_max = 5.0
 scale_amount_curve = SubResource("Curve_yqh0o")
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=345117382]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_cutij")
-}
-autoplay = "loop"
+libraries/ = SubResource("AnimationLibrary_cutij")
+autoplay = &"loop"
 
-[node name="OrbEnemy-sheet" type="Sprite2D" parent="."]
+[node name="OrbEnemy-sheet" type="Sprite2D" parent="." unique_id=945562976]
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("10_yqh0o")
 hframes = 4

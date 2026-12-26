@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://d4c1v5hlv56nk"]
+[gd_scene format=3 uid="uid://d4c1v5hlv56nk"]
 
 [ext_resource type="Script" uid="uid://cttbndlpj14x6" path="res://input_mapper/remapper.gd" id="1_7lnyo"]
 [ext_resource type="Script" uid="uid://del61rnlg48jd" path="res://input_mapper/input_mapper.gd" id="1_k2syh"]
 
-[node name="InputMapper" type="Control"]
+[node name="InputMapper" type="Control" unique_id=79175539]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,8 +15,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k2syh")
 
-[node name="Up" type="Button" parent="."]
-layout_mode = 2
+[node name="Up" type="Button" parent="." unique_id=2023608531]
+layout_mode = 0
 offset_left = 22.0
 offset_top = 51.0
 offset_right = 356.0
@@ -25,8 +25,8 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Up"
 
-[node name="Left" type="Button" parent="."]
-layout_mode = 2
+[node name="Left" type="Button" parent="." unique_id=490701940]
+layout_mode = 0
 offset_left = 22.0
 offset_top = 123.0
 offset_right = 356.0
@@ -35,8 +35,8 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Left"
 
-[node name="Down" type="Button" parent="."]
-layout_mode = 2
+[node name="Down" type="Button" parent="." unique_id=1780718737]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 195.0
 offset_right = 358.0
@@ -45,8 +45,8 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Down"
 
-[node name="Right" type="Button" parent="."]
-layout_mode = 2
+[node name="Right" type="Button" parent="." unique_id=329920405]
+layout_mode = 0
 offset_left = 22.0
 offset_top = 267.0
 offset_right = 356.0
@@ -55,8 +55,8 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Right"
 
-[node name="Jump" type="Button" parent="."]
-layout_mode = 2
+[node name="Jump" type="Button" parent="." unique_id=673641058]
+layout_mode = 0
 offset_left = 22.0
 offset_top = 339.0
 offset_right = 356.0
@@ -65,9 +65,9 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Jump"
 
-[node name="Slash" type="Button" parent="."]
+[node name="Slash" type="Button" parent="." unique_id=717280714]
 visible = false
-layout_mode = 2
+layout_mode = 0
 offset_left = 24.0
 offset_top = 411.0
 offset_right = 358.0
@@ -76,9 +76,9 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Slash"
 
-[node name="Grapple" type="Button" parent="."]
+[node name="Grapple" type="Button" parent="." unique_id=177595405]
 visible = false
-layout_mode = 2
+layout_mode = 0
 offset_left = 24.0
 offset_top = 483.0
 offset_right = 358.0
@@ -87,8 +87,8 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Grapple"
 
-[node name="GrappleBoost" type="Button" parent="."]
-layout_mode = 2
+[node name="GrappleBoost" type="Button" parent="." unique_id=1582017313]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 411.0
 offset_right = 358.0
@@ -97,7 +97,7 @@ theme_override_font_sizes/font_size = 20
 script = ExtResource("1_7lnyo")
 action = "Grapple Boost"
 
-[node name="keybind" type="Label" parent="."]
+[node name="keybind" type="Label" parent="." unique_id=659544666]
 layout_mode = 0
 offset_left = 20.0
 offset_top = 16.0

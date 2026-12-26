@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://beyud3f5rupgr"]
+[gd_scene format=3 uid="uid://beyud3f5rupgr"]
 
 [ext_resource type="Script" uid="uid://oav6hb1f3s41" path="res://collectibles/sugarGemFragment/sugar_gem_fragment.gd" id="1_on317"]
 [ext_resource type="Texture2D" uid="uid://ciqqnr35ia7lu" path="res://Art/treasureHunter/gemma.png" id="2_kgspp"]
@@ -127,24 +127,24 @@ _data = {
 &"loop": SubResource("Animation_h6i3b")
 }
 
-[node name="sugar_gem_fragment" type="Area2D"]
+[node name="sugar_gem_fragment" type="Area2D" unique_id=870568345]
 script = ExtResource("1_on317")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1996753830]
 shape = SubResource("CircleShape2D_on317")
 
-[node name="fragments" type="Node2D" parent="."]
+[node name="fragments" type="Node2D" parent="." unique_id=1592794039]
 unique_name_in_owner = true
 scale = Vector2(2, 2)
 
-[node name="0" type="Sprite2D" parent="fragments"]
+[node name="0" type="Sprite2D" parent="fragments" unique_id=489859862]
 unique_name_in_owner = true
 position = Vector2(-16, -16)
 texture = ExtResource("2_kgspp")
 hframes = 2
 vframes = 2
 
-[node name="1" type="Sprite2D" parent="fragments"]
+[node name="1" type="Sprite2D" parent="fragments" unique_id=1092164182]
 unique_name_in_owner = true
 position = Vector2(16, -16)
 texture = ExtResource("2_kgspp")
@@ -152,7 +152,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="2" type="Sprite2D" parent="fragments"]
+[node name="2" type="Sprite2D" parent="fragments" unique_id=434036651]
 unique_name_in_owner = true
 position = Vector2(-16, 16)
 texture = ExtResource("2_kgspp")
@@ -160,7 +160,7 @@ hframes = 2
 vframes = 2
 frame = 2
 
-[node name="3" type="Sprite2D" parent="fragments"]
+[node name="3" type="Sprite2D" parent="fragments" unique_id=2063641827]
 unique_name_in_owner = true
 position = Vector2(16, 16)
 texture = ExtResource("2_kgspp")
@@ -168,36 +168,34 @@ hframes = 2
 vframes = 2
 frame = 3
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=335136205]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_8h44c")
-}
-autoplay = "loop"
+libraries/ = SubResource("AnimationLibrary_8h44c")
+autoplay = &"loop"
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=1886754618]
 unique_name_in_owner = true
 
-[node name="collect1" type="AudioStreamPlayer" parent="sfx"]
+[node name="collect1" type="AudioStreamPlayer" parent="sfx" unique_id=1954848322]
 unique_name_in_owner = true
 stream = ExtResource("3_kgspp")
 volume_db = -12.0
 bus = &"sfx"
 
-[node name="collect2" type="AudioStreamPlayer" parent="sfx"]
+[node name="collect2" type="AudioStreamPlayer" parent="sfx" unique_id=1983264031]
 unique_name_in_owner = true
 stream = ExtResource("4_kgspp")
 pitch_scale = 0.7
 bus = &"sfx"
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1030609621]
 color = Color(0.0570641, 0.723583, 0.0479947, 1)
 energy = 3.0
 shadow_enabled = true
 texture = ExtResource("5_lkqbd")
 texture_scale = 5.0
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=695650854]
 emission_shape = 1
 emission_sphere_radius = 128.0
 gravity = Vector2(0, -200)
@@ -211,7 +209,7 @@ color = Color(0.0628347, 0.876262, 0.0530706, 1)
 hue_variation_min = -1.0
 hue_variation_max = 1.0
 
-[node name="shiiiing" type="AudioStreamPlayer2D" parent="."]
+[node name="shiiiing" type="AudioStreamPlayer2D" parent="." unique_id=1014822728]
 stream = ExtResource("6_new50")
 volume_db = -10.0
 pitch_scale = 15.0

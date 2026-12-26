@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bq551ogqosnjm"]
+[gd_scene format=3 uid="uid://bq551ogqosnjm"]
 
 [ext_resource type="Script" uid="uid://cbb3idx3i56dk" path="res://screens/victory/victory.gd" id="1_xiub4"]
 [ext_resource type="Texture2D" uid="uid://elkxoju041sl" path="res://Art/Stuff2/poker_hip-Sheet.png" id="3_6xyub"]
@@ -9,6 +9,21 @@
 [ext_resource type="Texture2D" uid="uid://dnh3mf2iopdqf" path="res://Art/treasureHunter/sweeker drone.png" id="6_13uwi"]
 [ext_resource type="Texture2D" uid="uid://dd6rjts7wity8" path="res://Art/treasureHunter/sweeker candy.png" id="7_o4u5l"]
 [ext_resource type="Texture2D" uid="uid://d2pt2wu7bo32y" path="res://Art/treasureHunter/mouse-sprites-Sheet.png" id="9_qshk6"]
+
+[sub_resource type="Animation" id="Animation_13uwi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mouse-sprites-sheet:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
 
 [sub_resource type="Animation" id="Animation_qshk6"]
 resource_name = "loop"
@@ -28,31 +43,16 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3]
 }
 
-[sub_resource type="Animation" id="Animation_13uwi"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Mouse-sprites-sheet:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_o4u5l"]
 _data = {
 &"RESET": SubResource("Animation_13uwi"),
 &"loop": SubResource("Animation_qshk6")
 }
 
-[node name="victory" type="Node2D"]
+[node name="victory" type="Node2D" unique_id=1739089498]
 script = ExtResource("1_xiub4")
 
-[node name="text" type="Label" parent="."]
+[node name="text" type="Label" parent="." unique_id=697112833]
 offset_left = 480.0
 offset_top = 416.0
 offset_right = 634.0
@@ -64,55 +64,55 @@ horizontal_alignment = 1
 vertical_alignment = 1
 justification_flags = 162
 
-[node name="fragments" type="Node2D" parent="."]
+[node name="fragments" type="Node2D" parent="." unique_id=558370550]
 unique_name_in_owner = true
 position = Vector2(640, 288)
 scale = Vector2(2, 2)
 
-[node name="outlines" type="Node2D" parent="fragments"]
+[node name="outlines" type="Node2D" parent="fragments" unique_id=196976143]
 modulate = Color(0, 0, 0, 1)
 
-[node name="fgo1" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo1" type="Sprite2D" parent="fragments/outlines" unique_id=1323695103]
 position = Vector2(-1, 0)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo2" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo2" type="Sprite2D" parent="fragments/outlines" unique_id=1813491288]
 position = Vector2(-1, -1)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo3" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo3" type="Sprite2D" parent="fragments/outlines" unique_id=976145402]
 position = Vector2(0, -1)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo4" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo4" type="Sprite2D" parent="fragments/outlines" unique_id=1714809676]
 position = Vector2(1, -1)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo5" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo5" type="Sprite2D" parent="fragments/outlines" unique_id=1735863584]
 position = Vector2(1, 0)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo6" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo6" type="Sprite2D" parent="fragments/outlines" unique_id=696943817]
 position = Vector2(1, 1)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo7" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo7" type="Sprite2D" parent="fragments/outlines" unique_id=315942710]
 position = Vector2(0, 1)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="fgo8" type="Sprite2D" parent="fragments/outlines"]
+[node name="fgo8" type="Sprite2D" parent="fragments/outlines" unique_id=1632096119]
 position = Vector2(-1, 1)
 texture = ExtResource("3_6xyub")
 hframes = 6
 
-[node name="0" type="Sprite2D" parent="fragments"]
+[node name="0" type="Sprite2D" parent="fragments" unique_id=708053]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-16, -16)
@@ -120,7 +120,7 @@ texture = ExtResource("4_520se")
 hframes = 2
 vframes = 2
 
-[node name="1" type="Sprite2D" parent="fragments"]
+[node name="1" type="Sprite2D" parent="fragments" unique_id=172168408]
 unique_name_in_owner = true
 visible = false
 position = Vector2(16, -16)
@@ -129,7 +129,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="2" type="Sprite2D" parent="fragments"]
+[node name="2" type="Sprite2D" parent="fragments" unique_id=1702346587]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-16, 16)
@@ -138,7 +138,7 @@ hframes = 2
 vframes = 2
 frame = 2
 
-[node name="3" type="Sprite2D" parent="fragments"]
+[node name="3" type="Sprite2D" parent="fragments" unique_id=1961870254]
 unique_name_in_owner = true
 visible = false
 position = Vector2(16, 16)
@@ -147,7 +147,7 @@ hframes = 2
 vframes = 2
 frame = 3
 
-[node name="collected" type="Label" parent="fragments"]
+[node name="collected" type="Label" parent="fragments" unique_id=1048114300]
 offset_left = -80.0
 offset_top = -52.0
 offset_right = 83.0
@@ -155,40 +155,38 @@ offset_bottom = -29.0
 text = "Fragments Collected:"
 horizontal_alignment = 1
 
-[node name="bgstuff" type="Node2D" parent="."]
+[node name="bgstuff" type="Node2D" parent="." unique_id=168424363]
 modulate = Color(0.529067, 0.529067, 0.529067, 1)
 z_index = -100
 position = Vector2(640, 360)
 scale = Vector2(0.5, 0.5)
 
-[node name="SweekerWall" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerWall" type="Sprite2D" parent="bgstuff" unique_id=2097956126]
 texture = ExtResource("4_jr75m")
 
-[node name="Sweeker" type="Sprite2D" parent="bgstuff"]
+[node name="Sweeker" type="Sprite2D" parent="bgstuff" unique_id=2115965651]
 unique_name_in_owner = true
 texture = ExtResource("5_qshk6")
 
-[node name="SweekerDrone" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerDrone" type="Sprite2D" parent="bgstuff" unique_id=1102513066]
 unique_name_in_owner = true
 position = Vector2(-272, -48)
 texture = ExtResource("6_13uwi")
 
-[node name="SweekerCandy" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerCandy" type="Sprite2D" parent="bgstuff" unique_id=336470640]
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("7_o4u5l")
 
-[node name="SweekerMouse" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerMouse" type="Sprite2D" parent="bgstuff" unique_id=1859925573]
 texture = ExtResource("4_frpm7")
 
-[node name="Mouse-sprites-sheet" type="Sprite2D" parent="."]
+[node name="Mouse-sprites-sheet" type="Sprite2D" parent="." unique_id=1764456574]
 position = Vector2(512, 288)
 scale = Vector2(2, 2)
 texture = ExtResource("9_qshk6")
 hframes = 38
 frame = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_o4u5l")
-}
-autoplay = "loop"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=917775874]
+libraries/ = SubResource("AnimationLibrary_o4u5l")
+autoplay = &"loop"

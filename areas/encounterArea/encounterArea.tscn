@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://d2w6hj6kfxk6v"]
+[gd_scene format=3 uid="uid://d2w6hj6kfxk6v"]
 
 [ext_resource type="Script" uid="uid://dbbhyi205ftnh" path="res://areas/encounterArea/encounterArea.gd" id="1_1a2ra"]
 
-[node name="ea" type="Area2D"]
+[node name="ea" type="Area2D" unique_id=797333452]
 collision_layer = 4096
 collision_mask = 4096
 script = ExtResource("1_1a2ra")

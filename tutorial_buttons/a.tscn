@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://vxfnl5i2vrpc"]
+[gd_scene format=3 uid="uid://vxfnl5i2vrpc"]
 
 [ext_resource type="Texture2D" uid="uid://bt6ig37ogacc5" path="res://Art/treasureHunter/keys tutor-Sheet.png" id="1_l82pa"]
 
@@ -41,16 +41,14 @@ _data = {
 &"loop": SubResource("Animation_fr77o")
 }
 
-[node name="a" type="Node2D"]
+[node name="a" type="Node2D" unique_id=403046421]
 
-[node name="KeysTutor-sheet" type="Sprite2D" parent="."]
+[node name="KeysTutor-sheet" type="Sprite2D" parent="." unique_id=2107546047]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_l82pa")
 hframes = 8
 frame = 3
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_tkpcp")
-}
-autoplay = "loop"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1364719496]
+libraries/ = SubResource("AnimationLibrary_tkpcp")
+autoplay = &"loop"

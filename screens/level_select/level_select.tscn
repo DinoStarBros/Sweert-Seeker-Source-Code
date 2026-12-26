@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://qt7lrw2sf77s"]
+[gd_scene format=3 uid="uid://qt7lrw2sf77s"]
 
 [ext_resource type="Script" uid="uid://cdkwu0j1lngvb" path="res://screens/level_select/level_select.gd" id="1_kd0iq"]
 [ext_resource type="AudioStream" uid="uid://c35xbkf786o38" path="res://Audio/tresuremusic/tutorial.mp3" id="2_pgvlc"]
@@ -7,10 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://dnh3mf2iopdqf" path="res://Art/treasureHunter/sweeker drone.png" id="5_qbyk6"]
 [ext_resource type="Texture2D" uid="uid://c3dsd8hli26m6" path="res://Art/treasureHunter/sweeker mouse.png" id="6_qnobr"]
 
-[node name="level_select" type="Node2D"]
+[node name="level_select" type="Node2D" unique_id=1932468302]
 script = ExtResource("1_kd0iq")
 
-[node name="lvl" type="Label" parent="."]
+[node name="lvl" type="Label" parent="." unique_id=117335954]
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 276.0
@@ -19,7 +19,7 @@ scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 30
 text = "Unknown Monuments to Explore:"
 
-[node name="tut" type="Button" parent="."]
+[node name="tut" type="Button" parent="." unique_id=1781395023]
 offset_left = 256.0
 offset_top = 256.0
 offset_right = 384.0
@@ -28,7 +28,7 @@ scale = Vector2(2, 2)
 theme_override_font_sizes/font_size = 30
 text = "Tutorial"
 
-[node name="lv1" type="Button" parent="."]
+[node name="lv1" type="Button" parent="." unique_id=1503887598]
 offset_left = 512.0
 offset_top = 256.0
 offset_right = 640.0
@@ -38,7 +38,7 @@ theme_override_font_sizes/font_size = 30
 text = "Level 1
 Tower"
 
-[node name="lv2" type="Button" parent="."]
+[node name="lv2" type="Button" parent="." unique_id=1316008888]
 offset_left = 768.0
 offset_top = 256.0
 offset_right = 896.0
@@ -48,7 +48,7 @@ theme_override_font_sizes/font_size = 30
 text = "Level 2
 Mt. Fog"
 
-[node name="back" type="Button" parent="."]
+[node name="back" type="Button" parent="." unique_id=1822048960]
 offset_left = 16.0
 offset_top = 640.0
 offset_right = 72.0
@@ -57,30 +57,30 @@ scale = Vector2(2, 2)
 focus_mode = 0
 text = "Back"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1907735783]
 stream = ExtResource("2_pgvlc")
 volume_db = -10.0
 autoplay = true
 bus = &"music"
 
-[node name="bgstuff" type="Node2D" parent="."]
+[node name="bgstuff" type="Node2D" parent="." unique_id=744999812]
 modulate = Color(0.548963, 0.548963, 0.548963, 1)
 z_index = -100
 position = Vector2(640, 352)
 scale = Vector2(0.5, 0.5)
 
-[node name="SweekerWall" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerWall" type="Sprite2D" parent="bgstuff" unique_id=276081230]
 texture = ExtResource("3_iaxtm")
 
-[node name="Sweeker" type="Sprite2D" parent="bgstuff"]
+[node name="Sweeker" type="Sprite2D" parent="bgstuff" unique_id=698687084]
 visible = false
 texture = ExtResource("4_uucwm")
 
-[node name="SweekerDrone" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerDrone" type="Sprite2D" parent="bgstuff" unique_id=268353154]
 position = Vector2(-272, -48)
 texture = ExtResource("5_qbyk6")
 
-[node name="SweekerMouse" type="Sprite2D" parent="bgstuff"]
+[node name="SweekerMouse" type="Sprite2D" parent="bgstuff" unique_id=1480741622]
 texture = ExtResource("6_qnobr")
 
 [connection signal="pressed" from="tut" to="." method="_on_tut_pressed"]

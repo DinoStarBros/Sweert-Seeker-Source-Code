@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://fv1o8nqsbltd"]
+[gd_scene format=3 uid="uid://fv1o8nqsbltd"]
 
 [ext_resource type="Script" uid="uid://ctcx5xwybhdjv" path="res://entities/drone/drone.gd" id="1_3yxas"]
 [ext_resource type="Texture2D" uid="uid://b0kkdj6apko5m" path="res://icon.svg" id="2_qn5ix"]
@@ -287,47 +287,45 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994737, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="drone" type="CharacterBody2D"]
+[node name="drone" type="CharacterBody2D" unique_id=1050344902]
 collision_layer = 70
 collision_mask = 70
 script = ExtResource("1_3yxas")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545577329]
 shape = SubResource("CircleShape2D_kdbqk")
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1606555705]
 visible = false
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_qn5ix")
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=881241581]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_7eah5")
-}
-autoplay = "loop"
+libraries/ = SubResource("AnimationLibrary_7eah5")
+autoplay = &"loop"
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=809437425]
 unique_name_in_owner = true
 
-[node name="hit1" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit1" type="AudioStreamPlayer" parent="sfx" unique_id=1354693827]
 stream = ExtResource("3_lnwgw")
 pitch_scale = 1.2
 bus = &"sfx"
 
-[node name="hit2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit2" type="AudioStreamPlayer" parent="sfx" unique_id=299515116]
 stream = ExtResource("4_nsmxi")
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="fly" type="AudioStreamPlayer2D" parent="sfx"]
+[node name="fly" type="AudioStreamPlayer2D" parent="sfx" unique_id=548517500]
 stream = ExtResource("5_gtlfc")
 volume_db = -5.0
 pitch_scale = 0.5
 max_distance = 500.0
 bus = &"sfx"
 
-[node name="state_txt" type="Label" parent="."]
+[node name="state_txt" type="Label" parent="." unique_id=1387382625]
 visible = false
 offset_left = -22.0
 offset_top = -44.0
@@ -335,10 +333,10 @@ offset_right = 18.0
 offset_bottom = -21.0
 text = "bruh"
 
-[node name="hitfx" type="Node2D" parent="."]
+[node name="hitfx" type="Node2D" parent="." unique_id=507164309]
 unique_name_in_owner = true
 
-[node name="Hitspark" type="Sprite2D" parent="hitfx"]
+[node name="Hitspark" type="Sprite2D" parent="hitfx" unique_id=1013452231]
 visible = false
 position = Vector2(120, 0)
 scale = Vector2(1.5, 1.05)
@@ -347,7 +345,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx" unique_id=1981764676]
 emitting = false
 amount = 20
 lifetime = 0.4
@@ -362,22 +360,22 @@ scale_amount_min = 5.0
 scale_amount_max = 10.0
 scale_amount_curve = SubResource("Curve_c3u4w")
 
-[node name="droneStateMachine" type="Node" parent="." node_paths=PackedStringArray("state_text")]
+[node name="droneStateMachine" type="Node" parent="." unique_id=777850217 node_paths=PackedStringArray("state_text")]
 unique_name_in_owner = true
 script = ExtResource("6_kdbqk")
 initial_state = "flying"
 state_text = NodePath("../state_txt")
 
-[node name="flying" type="Node" parent="droneStateMachine"]
+[node name="flying" type="Node" parent="droneStateMachine" unique_id=1223102791]
 script = ExtResource("7_gtlfc")
 
-[node name="hooked" type="Node" parent="droneStateMachine"]
+[node name="hooked" type="Node" parent="droneStateMachine" unique_id=1749999185]
 script = ExtResource("9_81par")
 
-[node name="dead" type="Node" parent="droneStateMachine"]
+[node name="dead" type="Node" parent="droneStateMachine" unique_id=902223161]
 script = ExtResource("8_55k60")
 
-[node name="FlyingEnemy-sheet" type="Sprite2D" parent="."]
+[node name="FlyingEnemy-sheet" type="Sprite2D" parent="." unique_id=618858464]
 scale = Vector2(2, 2)
 texture = ExtResource("11_55k60")
 hframes = 6

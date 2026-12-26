@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dx2wygje7a6xj"]
+[gd_scene format=3 uid="uid://dx2wygje7a6xj"]
 
 [ext_resource type="Script" uid="uid://xld1g6e01gfd" path="res://entities/enemy_spawner/enemy_spawner.gd" id="1_4ieyf"]
 [ext_resource type="Texture2D" uid="uid://ciqqnr35ia7lu" path="res://Art/treasureHunter/gemma.png" id="3_x8dqy"]
@@ -55,15 +55,13 @@ _data = {
 &"spawn": SubResource("Animation_xhh6v")
 }
 
-[node name="enemy_spawner" type="Node2D"]
+[node name="enemy_spawner" type="Node2D" unique_id=739706644]
 script = ExtResource("1_4ieyf")
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1092062849]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_x8dqy")
-}
+libraries/ = SubResource("AnimationLibrary_x8dqy")
 
-[node name="Jokahs" type="Sprite2D" parent="."]
+[node name="Jokahs" type="Sprite2D" parent="." unique_id=489518835]
 modulate = Color(1, 1, 1, 0)
 texture = ExtResource("3_x8dqy")

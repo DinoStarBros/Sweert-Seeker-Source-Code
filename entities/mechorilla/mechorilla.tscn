@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://ct7jfkg2o6b7n"]
+[gd_scene format=3 uid="uid://ct7jfkg2o6b7n"]
 
 [ext_resource type="Script" uid="uid://nwqj8pfc5qjo" path="res://entities/mechorilla/mechorilla.gd" id="1_nt1lb"]
 [ext_resource type="Texture2D" uid="uid://b0kkdj6apko5m" path="res://icon.svg" id="2_6eky3"]
@@ -584,64 +584,62 @@ radius = 57.0789
 [sub_resource type="CircleShape2D" id="CircleShape2D_jj4t6"]
 radius = 31.7105
 
-[node name="mechorilla" type="CharacterBody2D"]
+[node name="mechorilla" type="CharacterBody2D" unique_id=1454075561]
 collision_layer = 70
 collision_mask = 70
 script = ExtResource("1_nt1lb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=36107515]
 shape = SubResource("RectangleShape2D_ebbcm")
 
-[node name="Icon" type="Sprite2D" parent="."]
+[node name="Icon" type="Sprite2D" parent="." unique_id=1031895245]
 visible = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_6eky3")
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=231604729]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_7eah5")
-}
+libraries/ = SubResource("AnimationLibrary_7eah5")
 speed_scale = 0.6
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=1601452008]
 unique_name_in_owner = true
 
-[node name="hit1" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit1" type="AudioStreamPlayer" parent="sfx" unique_id=1431066284]
 stream = ExtResource("3_5p5cn")
 pitch_scale = 1.2
 bus = &"sfx"
 
-[node name="hit2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit2" type="AudioStreamPlayer" parent="sfx" unique_id=1084899741]
 stream = ExtResource("4_iuk0i")
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="swing" type="AudioStreamPlayer" parent="sfx"]
+[node name="swing" type="AudioStreamPlayer" parent="sfx" unique_id=472001808]
 stream = ExtResource("5_q1h0u")
 pitch_scale = 0.7
 bus = &"sfx"
 
-[node name="hswing" type="AudioStreamPlayer" parent="sfx"]
+[node name="hswing" type="AudioStreamPlayer" parent="sfx" unique_id=1428903890]
 stream = ExtResource("5_q1h0u")
 pitch_scale = 0.5
 bus = &"sfx"
 
-[node name="slam" type="AudioStreamPlayer" parent="sfx"]
+[node name="slam" type="AudioStreamPlayer" parent="sfx" unique_id=359875750]
 stream = ExtResource("6_laaiu")
 volume_db = -5.0
 bus = &"sfx"
 
-[node name="boom" type="AudioStreamPlayer" parent="sfx"]
+[node name="boom" type="AudioStreamPlayer" parent="sfx" unique_id=391139430]
 stream = ExtResource("7_q8xdr")
 volume_db = -10.0
 pitch_scale = 1.2
 bus = &"sfx"
 
-[node name="hitfx" type="Node2D" parent="."]
+[node name="hitfx" type="Node2D" parent="." unique_id=1376113986]
 unique_name_in_owner = true
 
-[node name="Hitspark" type="Sprite2D" parent="hitfx"]
+[node name="Hitspark" type="Sprite2D" parent="hitfx" unique_id=6318123]
 visible = false
 position = Vector2(120, 0)
 scale = Vector2(1.5, 1.05)
@@ -650,7 +648,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx" unique_id=734359437]
 emitting = false
 amount = 20
 lifetime = 0.4
@@ -665,55 +663,55 @@ scale_amount_min = 5.0
 scale_amount_max = 10.0
 scale_amount_curve = SubResource("Curve_c3u4w")
 
-[node name="hitbox" type="Area2D" parent="."]
+[node name="hitbox" type="Area2D" parent="." unique_id=1110497877]
 unique_name_in_owner = true
 visible = false
 scale = Vector2(1.2, 1.2)
 collision_layer = 8
 collision_mask = 8
 
-[node name="hbcol" type="CollisionShape2D" parent="hitbox"]
+[node name="hbcol" type="CollisionShape2D" parent="hitbox" unique_id=1132747579]
 position = Vector2(40, 0)
 shape = SubResource("CircleShape2D_fs7os")
 disabled = true
 
-[node name="hbcol2" type="CollisionShape2D" parent="hitbox"]
+[node name="hbcol2" type="CollisionShape2D" parent="hitbox" unique_id=1246393272]
 shape = SubResource("CircleShape2D_jj4t6")
 disabled = true
 
-[node name="plrdetect" type="RayCast2D" parent="."]
+[node name="plrdetect" type="RayCast2D" parent="." unique_id=815796795]
 unique_name_in_owner = true
 target_position = Vector2(100, 0)
 collision_mask = 8
 collide_with_areas = true
 collide_with_bodies = false
 
-[node name="stateMachine" type="Node" parent="." node_paths=PackedStringArray("state_text")]
+[node name="stateMachine" type="Node" parent="." unique_id=112523050 node_paths=PackedStringArray("state_text")]
 unique_name_in_owner = true
 script = ExtResource("11_tbwij")
 initial_state = "idle"
 state_text = NodePath("../state_txt")
 
-[node name="idle" type="Node" parent="stateMachine"]
+[node name="idle" type="Node" parent="stateMachine" unique_id=138549229]
 script = ExtResource("12_u3y43")
 metadata/entity_name = "idle"
 
-[node name="jab" type="Node" parent="stateMachine"]
+[node name="jab" type="Node" parent="stateMachine" unique_id=828180450]
 script = ExtResource("13_a2hxr")
 
-[node name="slam" type="Node" parent="stateMachine"]
+[node name="slam" type="Node" parent="stateMachine" unique_id=1394583365]
 script = ExtResource("14_yquhp")
 
-[node name="dead" type="Node" parent="stateMachine"]
+[node name="dead" type="Node" parent="stateMachine" unique_id=1624782497]
 script = ExtResource("15_ci4mh")
 
-[node name="leap" type="Node" parent="stateMachine"]
+[node name="leap" type="Node" parent="stateMachine" unique_id=2017264234]
 script = ExtResource("16_xcjg6")
 
-[node name="hooked" type="Node" parent="stateMachine"]
+[node name="hooked" type="Node" parent="stateMachine" unique_id=2071618536]
 script = ExtResource("16_a2hxr")
 
-[node name="state_txt" type="Label" parent="."]
+[node name="state_txt" type="Label" parent="." unique_id=1984072997]
 visible = false
 offset_left = -21.0
 offset_top = -56.0
@@ -721,7 +719,7 @@ offset_right = 19.0
 offset_bottom = -33.0
 text = "piss"
 
-[node name="MecharillaEnemy-sheet" type="Sprite2D" parent="."]
+[node name="MecharillaEnemy-sheet" type="Sprite2D" parent="." unique_id=979118646]
 unique_name_in_owner = true
 position = Vector2(-30, -15)
 scale = Vector2(1.5, 1.5)

@@ -1,16 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://bo6nqc1pt14j0"]
+[gd_scene format=3 uid="uid://bo6nqc1pt14j0"]
 
 [ext_resource type="Script" uid="uid://bcgutr4hb0ced" path="res://screens/credits/credits.gd" id="1_53a3d"]
 [ext_resource type="LabelSettings" uid="uid://chf0qf85n0sm4" path="res://menu_font.tres" id="2_1h4sr"]
 
-[node name="credits" type="Node2D"]
+[node name="credits" type="Node2D" unique_id=924470956]
 script = ExtResource("1_53a3d")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1764302120]
 offset_right = 1100.0
 offset_bottom = 624.0
 
-[node name="back" type="Button" parent="."]
+[node name="back" type="Button" parent="." unique_id=657258835]
 offset_left = 472.0
 offset_top = 560.0
 offset_right = 578.0
@@ -19,7 +19,7 @@ scale = Vector2(1.5, 1.5)
 focus_mode = 0
 text = "Back"
 
-[node name="credits" type="Label" parent="."]
+[node name="credits" type="Label" parent="." unique_id=137281148]
 offset_left = 56.0
 offset_top = 40.0
 offset_right = 116.0
@@ -27,7 +27,7 @@ offset_bottom = 63.0
 text = "Credits:"
 label_settings = ExtResource("2_1h4sr")
 
-[node name="stuff" type="Label" parent="."]
+[node name="stuff" type="Label" parent="." unique_id=1602580225]
 offset_left = 96.0
 offset_top = 80.0
 offset_right = 406.0

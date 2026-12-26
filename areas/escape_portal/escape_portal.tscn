@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://uhu4edr5yqqh"]
+[gd_scene format=3 uid="uid://uhu4edr5yqqh"]
 
 [ext_resource type="Script" uid="uid://bv35mcblfhlws" path="res://areas/escape_portal/escape_portal.gd" id="1_6ddbq"]
 [ext_resource type="Texture2D" uid="uid://bgnbody56xxwg" path="res://Art/treasureHunter/portal-Sheet.png" id="2_2a4em"]
@@ -178,21 +178,19 @@ _data = {
 &"opened_loop": SubResource("Animation_anhj1")
 }
 
-[node name="escape_portal" type="Area2D"]
+[node name="escape_portal" type="Area2D" unique_id=1685489017]
 script = ExtResource("1_6ddbq")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=144632752]
 shape = SubResource("CircleShape2D_6ddbq")
 disabled = true
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=95980022]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_4tfb5")
-}
-autoplay = "level_start"
+libraries/ = SubResource("AnimationLibrary_4tfb5")
+autoplay = &"level_start"
 
-[node name="Portal-sheet" type="Sprite2D" parent="."]
+[node name="Portal-sheet" type="Sprite2D" parent="." unique_id=54686573]
 rotation = 0.174533
 scale = Vector2(2, 2)
 texture = ExtResource("2_2a4em")

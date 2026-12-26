@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://b42hof101qapn"]
+[gd_scene format=3 uid="uid://b42hof101qapn"]
 
 [ext_resource type="Script" uid="uid://qomqo16fgowx" path="res://entities/sentry/sentry.gd" id="1_q78tv"]
 [ext_resource type="Script" uid="uid://6qgl1kvc43pr" path="res://StateMachines/sentry_states/sentryStateMachine.gd" id="2_7utqm"]
@@ -240,31 +240,31 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_q78tv"]
 radius = 500.0
 
-[node name="sentry" type="CharacterBody2D"]
+[node name="sentry" type="CharacterBody2D" unique_id=4010983]
 collision_layer = 70
 collision_mask = 70
 script = ExtResource("1_q78tv")
 
-[node name="orbcol" type="CollisionShape2D" parent="."]
+[node name="orbcol" type="CollisionShape2D" parent="." unique_id=1963360532]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_vk3sq")
 
-[node name="sentryStateMachine" type="Node" parent="." node_paths=PackedStringArray("state_text")]
+[node name="sentryStateMachine" type="Node" parent="." unique_id=1446863176 node_paths=PackedStringArray("state_text")]
 unique_name_in_owner = true
 script = ExtResource("2_7utqm")
 initial_state = "shooting"
 state_text = NodePath("../Label")
 
-[node name="shooting" type="Node" parent="sentryStateMachine"]
+[node name="shooting" type="Node" parent="sentryStateMachine" unique_id=886051742]
 script = ExtResource("3_p7lmn")
 
-[node name="dead" type="Node" parent="sentryStateMachine"]
+[node name="dead" type="Node" parent="sentryStateMachine" unique_id=760727830]
 script = ExtResource("4_6exdu")
 
-[node name="hooked" type="Node" parent="sentryStateMachine"]
+[node name="hooked" type="Node" parent="sentryStateMachine" unique_id=515443303]
 script = ExtResource("5_q78tv")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1350474250]
 visible = false
 offset_left = -21.0
 offset_top = -47.0
@@ -272,30 +272,30 @@ offset_right = 22.0
 offset_bottom = -24.0
 text = "bruzz"
 
-[node name="NpCs-child" type="Sprite2D" parent="."]
+[node name="NpCs-child" type="Sprite2D" parent="." unique_id=387226472]
 visible = false
 scale = Vector2(2, 2)
 texture = ExtResource("6_6po0g")
 hframes = 4
 vframes = 3
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=1340277010]
 unique_name_in_owner = true
 
-[node name="hit1" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit1" type="AudioStreamPlayer" parent="sfx" unique_id=1048934378]
 stream = ExtResource("7_0c2lk")
 pitch_scale = 1.2
 bus = &"sfx"
 
-[node name="hit2" type="AudioStreamPlayer" parent="sfx"]
+[node name="hit2" type="AudioStreamPlayer" parent="sfx" unique_id=1780719340]
 stream = ExtResource("8_tir0t")
 pitch_scale = 1.5
 bus = &"sfx"
 
-[node name="hitfx" type="Node2D" parent="."]
+[node name="hitfx" type="Node2D" parent="." unique_id=772182203]
 unique_name_in_owner = true
 
-[node name="Hitspark" type="Sprite2D" parent="hitfx"]
+[node name="Hitspark" type="Sprite2D" parent="hitfx" unique_id=1717816575]
 visible = false
 position = Vector2(35, 0)
 scale = Vector2(0.5, 0.35)
@@ -304,7 +304,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx"]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="hitfx" unique_id=1194222648]
 emitting = false
 amount = 15
 lifetime = 0.4
@@ -319,14 +319,12 @@ scale_amount_min = 3.0
 scale_amount_max = 5.0
 scale_amount_curve = SubResource("Curve_yqh0o")
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=437200323]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_cutij")
-}
-autoplay = "loop"
+libraries/ = SubResource("AnimationLibrary_cutij")
+autoplay = &"loop"
 
-[node name="plr_detector" type="RayCast2D" parent="."]
+[node name="plr_detector" type="RayCast2D" parent="." unique_id=1830066853]
 unique_name_in_owner = true
 position = Vector2(-500, 0)
 target_position = Vector2(1000, 0)
@@ -334,13 +332,13 @@ collision_mask = 8
 collide_with_areas = true
 collide_with_bodies = false
 
-[node name="plr_detect" type="Area2D" parent="."]
+[node name="plr_detect" type="Area2D" parent="." unique_id=1530483541]
 unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="plr_detect"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="plr_detect" unique_id=904960930]
 shape = SubResource("CircleShape2D_q78tv")
 
-[node name="SentryEnemy-sheet" type="Sprite2D" parent="."]
+[node name="SentryEnemy-sheet" type="Sprite2D" parent="." unique_id=1667338479]
 scale = Vector2(2, 2)
 texture = ExtResource("10_vk3sq")
 hframes = 2

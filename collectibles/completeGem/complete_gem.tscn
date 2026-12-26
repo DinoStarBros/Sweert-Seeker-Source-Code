@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://qcxm772t6ot2"]
+[gd_scene format=3 uid="uid://qcxm772t6ot2"]
 
 [ext_resource type="Script" uid="uid://cdqq2vdu0qhs0" path="res://collectibles/completeGem/complete_gem.gd" id="1_ocs64"]
 [ext_resource type="AudioStream" uid="uid://dxej787v3b1xy" path="res://Audio/tresure/slashCompleteGem.wav" id="3_5o136"]
@@ -310,28 +310,26 @@ font_size = 30
 outline_size = 9
 outline_color = Color(0, 0, 0, 1)
 
-[node name="complete_gem" type="Area2D"]
+[node name="complete_gem" type="Area2D" unique_id=924305451]
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_ocs64")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=685926931]
 shape = SubResource("CircleShape2D_ocs64")
 disabled = true
 
-[node name="anim" type="AnimationPlayer" parent="."]
+[node name="anim" type="AnimationPlayer" parent="." unique_id=554098667]
 unique_name_in_owner = true
-libraries = {
-&"": SubResource("AnimationLibrary_5o136")
-}
-autoplay = "loop"
+libraries/ = SubResource("AnimationLibrary_5o136")
+autoplay = &"loop"
 
-[node name="fragments" type="Node2D" parent="."]
+[node name="fragments" type="Node2D" parent="." unique_id=74102173]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(3, 3)
 
-[node name="0" type="Sprite2D" parent="fragments"]
+[node name="0" type="Sprite2D" parent="fragments" unique_id=619284203]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-16, -16)
@@ -339,7 +337,7 @@ texture = ExtResource("6_ge5lb")
 hframes = 2
 vframes = 2
 
-[node name="1" type="Sprite2D" parent="fragments"]
+[node name="1" type="Sprite2D" parent="fragments" unique_id=881441886]
 unique_name_in_owner = true
 visible = false
 position = Vector2(16, -16)
@@ -348,7 +346,7 @@ hframes = 2
 vframes = 2
 frame = 1
 
-[node name="2" type="Sprite2D" parent="fragments"]
+[node name="2" type="Sprite2D" parent="fragments" unique_id=138413629]
 unique_name_in_owner = true
 visible = false
 position = Vector2(-16, 16)
@@ -357,7 +355,7 @@ hframes = 2
 vframes = 2
 frame = 2
 
-[node name="3" type="Sprite2D" parent="fragments"]
+[node name="3" type="Sprite2D" parent="fragments" unique_id=1798719869]
 unique_name_in_owner = true
 visible = false
 position = Vector2(16, 16)
@@ -366,13 +364,13 @@ hframes = 2
 vframes = 2
 frame = 3
 
-[node name="onscreenfx" type="CanvasLayer" parent="."]
+[node name="onscreenfx" type="CanvasLayer" parent="." unique_id=1049536733]
 
-[node name="white_screen" type="Polygon2D" parent="onscreenfx"]
+[node name="white_screen" type="Polygon2D" parent="onscreenfx" unique_id=53383305]
 visible = false
 polygon = PackedVector2Array(-200, -200, -200, 870, 1500, 870, 1500, -200)
 
-[node name="sauiohsdfaa" type="Label" parent="onscreenfx"]
+[node name="sauiohsdfaa" type="Label" parent="onscreenfx" unique_id=1172961486]
 unique_name_in_owner = true
 visible = false
 modulate = Color(1, 1, 1, 0.299)
@@ -386,21 +384,21 @@ label_settings = SubResource("LabelSettings_5o136")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="sfx" type="Node" parent="."]
+[node name="sfx" type="Node" parent="." unique_id=925965641]
 
-[node name="slashed" type="AudioStreamPlayer" parent="sfx"]
+[node name="slashed" type="AudioStreamPlayer" parent="sfx" unique_id=299935272]
 unique_name_in_owner = true
 stream = ExtResource("3_5o136")
 volume_db = -5.0
 bus = &"sfx"
 
-[node name="slashed2" type="AudioStreamPlayer" parent="sfx"]
+[node name="slashed2" type="AudioStreamPlayer" parent="sfx" unique_id=973358170]
 unique_name_in_owner = true
 stream = ExtResource("4_yxb2c")
 volume_db = -5.0
 bus = &"sfx"
 
-[node name="GemmaHolder" type="Sprite2D" parent="."]
+[node name="GemmaHolder" type="Sprite2D" parent="." unique_id=202843655]
 position = Vector2(0, -20)
 scale = Vector2(2, 2)
 texture = ExtResource("5_64b8i")

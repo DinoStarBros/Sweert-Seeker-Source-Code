@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://du703jla4061v"]
+[gd_scene format=3 uid="uid://du703jla4061v"]
 
 [ext_resource type="Texture2D" uid="uid://sakyo3a2h742" path="res://Art/treasureHunter/space tutor-Sheet.png" id="1_b63vj"]
 
@@ -41,16 +41,14 @@ _data = {
 &"loop": SubResource("Animation_b63vj")
 }
 
-[node name="space" type="Node2D"]
+[node name="space" type="Node2D" unique_id=2059055758]
 
-[node name="SpaceTutor-sheet" type="Sprite2D" parent="."]
+[node name="SpaceTutor-sheet" type="Sprite2D" parent="." unique_id=9170065]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_b63vj")
 hframes = 4
 frame = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_eiy4q")
-}
-autoplay = "loop"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1159905907]
+libraries/ = SubResource("AnimationLibrary_eiy4q")
+autoplay = &"loop"
